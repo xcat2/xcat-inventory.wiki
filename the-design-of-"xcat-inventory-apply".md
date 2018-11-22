@@ -1,23 +1,22 @@
 the behavior of `xcat-inventory apply`: 
 
-1. generate the inventory difference between the importing inventory file and xCAT DB with function `StructureDiff().diff(d1, d2, self.isall)` , the difference result will be classified with difference type, such as "added", "deleted", "updated", see https://github.com/seperman/deepdiff
+1. generate the inventory difference(mark as dict1) between the importing inventory file and xCAT DB with function `StructureDiff().diff(d1, d2, self.isall)` , the difference result will be classified with difference type,see https://github.com/seperman/deepdiff
 
 2. generate action plan according to the inventory difference in step #1.
 
-   (1) generating the inventory difference dict(mark as dict1)
+   (1) restructure dict1 to new dict (mark as dict2) structure: `root[<object type>][<object>][<object difference>]`  
 
-   (2) convert dict1 based on object type, new dict (mark as dict2) structure: `root[<object type>][<object>][<object difference>]`  
+   (3) scan dict2 according to the order based on <object type>: policy->site->passwd->route->network->zone->osimage->node
 
-   (3) the order(order1) to process dict2 according to <object type>: policy->site->passwd->route->network->zone->osimage->node
+   (4) for each object difference, generate action sequence according to the **action composer plugin** of the object
 
-   (4) scan dict2 with order1 and generate action sequence:
+   (5) a final action plan file(`*.ap`) will be generated after the iteration in step #4, the content of action plan file(*.ap) file is the xCAT commands list to  finish the cluster provision
 
-       policy: import only  
-
-       site: import only
-
-       passwd: import only 
-
-       route: 
 
 3. action plan execution
+
+   (1) convert the action plan file(*.ap) to action file(*.a) with `cmd:` and `check:` in testcase format and `stop:yes`
+
+   (2) invoke the action file(*.a) with xcatttest
+
+   (3) the result of each command will be checked and logger with xcattest  
