@@ -5,9 +5,9 @@
 
 3. restructure dict1 to new dict (mark as dict2) structure: `root[<object type>][<object>][<object difference>]`  
 
-4. generate the scan order list (mark as orderlist) , list of 
+4. generate the scan order list (mark as orderlist) , list of objects to process, each element is `<objtype>.<objname>`
 
-5. generate action plan according to the orderlist in step #1.
+5. generate action plan according to the orderlist in step #4.
 
    (1) scan dict2 according to the order based on <object type>: policy->site->passwd->route->network->zone->osimage->node
 
