@@ -1,4 +1,4 @@
-the behavior of `xcat-inventory apply`: 
+the workflow of `xcat-inventory apply`: 
 
 1. generate the inventory difference(mark as dict1) between the importing inventory file and xCAT DB with function `StructureDiff().diff(d1, d2, self.isall)` , the difference result will be classified with difference type,see https://github.com/seperman/deepdiff
 
