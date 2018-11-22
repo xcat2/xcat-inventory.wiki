@@ -1,22 +1,37 @@
-the workflow of `xcat-inventory apply`: 
+## the workflow of `xcat-inventory apply`
+1. backup current cluster inventory in xCAT DB
 
-1. generate the inventory difference(mark as dict1) between the importing inventory file and xCAT DB with function `StructureDiff().diff(d1, d2, self.isall)` , the difference result will be classified with difference type,see https://github.com/seperman/deepdiff
+2. generate the inventory difference(mark as dict1) between the importing inventory file and xCAT DB with function `StructureDiff().diff(d1, d2, self.isall)` , the difference result will be classified with difference type,see https://github.com/seperman/deepdiff
 
-2. generate action plan according to the inventory difference in step #1.
+3. generate action plan according to the inventory difference in step #1.
 
    (1) restructure dict1 to new dict (mark as dict2) structure: `root[<object type>][<object>][<object difference>]`  
 
-   (3) scan dict2 according to the order based on <object type>: policy->site->passwd->route->network->zone->osimage->node
+   (2) scan dict2 according to the order based on <object type>: policy->site->passwd->route->network->zone->osimage->node
 
-   (4) for each object difference, generate action sequence according to the **action composer plugin** of the object
+   (3) for each object difference, generate action sequence according to the **action composer plugin** of the object
 
-   (5) a final action plan file(`*.ap`) will be generated after the iteration in step #4, the content of action plan file(*.ap) file is the xCAT commands list to  finish the cluster provision
+   (4) a final action plan file(`*.ap`) will be generated after the iteration in step #4, the content of action plan file(*.ap) file is the xCAT commands list to  finish the cluster provision
 
+4. import the new cluster inventory to xCAT DB
 
-3. action plan execution
+5. action plan execution
 
    (1) convert the action plan file(*.ap) to action file(*.a) with `cmd:` and `check:` in testcase format and `stop:yes`
 
    (2) invoke the action file(*.a) with xcatttest
 
    (3) the result of each command will be checked and logger with xcattest  
+
+6. rollback the backup inventory file if any fatal error in step #5
+
+## the **action composer plugins** 
+
+   1. the **action composer plugin** provides a extensible plugin to generate relevant action plan entries according to the inventory difference for each object difference
+
+   2. each inventory object type has a composer plugin
+
+   3. a composer plugin exposes 3 interface functions: 
+      `on_add`: actions for newly added object
+      `on_update`: actions for updates of object attributes 
+      `on_remove`: actions for removal of object attributes
