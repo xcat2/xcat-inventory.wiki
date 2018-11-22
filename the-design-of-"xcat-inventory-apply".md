@@ -3,17 +3,19 @@
 
 2. generate the inventory difference(mark as dict1) between the importing inventory file and xCAT DB with function `StructureDiff().diff(d1, d2, self.isall)` , the difference result will be classified with difference type,see https://github.com/seperman/deepdiff
 
-3. generate action plan according to the inventory difference in step #1.
+3. restructure dict1 to new dict (mark as dict2) structure: `root[<object type>][<object>][<object difference>]`  
 
-   (1) restructure dict1 to new dict (mark as dict2) structure: `root[<object type>][<object>][<object difference>]`  
+4. generate the scan order list (mark as orderlist) , list of 
 
-   (2) scan dict2 according to the order based on <object type>: policy->site->passwd->route->network->zone->osimage->node
+5. generate action plan according to the orderlist in step #1.
 
-   (3) for each object difference, generate action sequence according to the **action composer plugin** of the object
+   (1) scan dict2 according to the order based on <object type>: policy->site->passwd->route->network->zone->osimage->node
 
-   (4) a final action plan file(`*.ap`) will be generated after the iteration in step #4, the content of action plan file(*.ap) file is the xCAT commands list to  finish the cluster provision
+   (2) for each object difference, generate action sequence according to the **action composer plugin** of the object
 
-4. import the new cluster inventory to xCAT DB
+   (3) a final action plan file(`*.ap`) will be generated after the iteration in step #4, the content of action plan file(*.ap) file is the xCAT commands list to  finish the cluster provision
+
+6. import the new cluster inventory to xCAT DB
 
 5. action plan execution
 
@@ -35,3 +37,8 @@
       `on_add`: actions for newly added object
       `on_update`: actions for updates of object attributes 
       `on_remove`: actions for removal of object attributes
+   4. the arguments of the interface functions:
+      `objtype`: the type of inventory object
+      `objname`: the name of inventory object
+      `origdict`: the original object inventory dict
+      `newdict`: the new object dict  
