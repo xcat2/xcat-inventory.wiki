@@ -34,11 +34,19 @@
    2. each inventory object type has a composer plugin
 
    3. a composer plugin exposes 3 interface functions: 
+
       `on_add`: actions for newly added object
+
       `on_update`: actions for updates of object attributes 
+
       `on_remove`: actions for removal of object attributes
+
    4. the arguments of the interface functions:
+
       `objtype`: the type of inventory object
+
       `objname`: the name of inventory object
+
       `origdict`: the original object inventory dict
+
       `newdict`: the new object dict  
