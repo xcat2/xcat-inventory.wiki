@@ -39,7 +39,7 @@
 
       `on_update`: actions for updates of object attributes 
 
-      `on_remove`: actions for removal of object attributes
+      `on_remove`: actions for removal of object
 
    4. the arguments of the interface functions:
 
