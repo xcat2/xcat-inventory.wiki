@@ -3,7 +3,7 @@
 
 2. generate the inventory difference(mark as dict1) between the importing inventory file and xCAT DB with function `StructureDiff().diff(d1, d2, self.isall)` , the difference result will be classified with difference type,see https://github.com/seperman/deepdiff
 
-3. restructure dict1 to new dict (mark as dict2) structure: `root[<object type>][<object>][<object difference>]`  
+3. restructure dict1 to new dict (mark as dict2) structure: `root[<object type>][<object>][<difference type>][<difference path>]`  
 
 4. generate the scan order list (mark as orderlist) , list of objects to process, each element is `<objtype>.<objname>`
 
@@ -49,4 +49,6 @@
 
       `origdict`: the original object inventory dict
 
-      `newdict`: the new object dict  
+      `newdict`: the new object inventory dict
+
+      `diffpath`: the key path of the difference, such as `node.node1.engines.netboot_engine.engine_info`
