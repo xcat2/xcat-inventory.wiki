@@ -5,7 +5,7 @@
 
 3. restructure dict1 to new dict (mark as dict2) structure: `root[<object type>][<object>][<difference type>][<difference path>]`  
 
-4. generate the scan order list (mark as orderlist) , list of objects to process, each element is `<objtype>.<objname>`
+4. generate the scan order list (mark as orderlist) , list of objects to process, each element is `<objtype>.<objname>`, should consider the order of object types, the dependency among objects, such as service nodes. compute nodes. the structure should be `[[objects to process in stage1], [objects to process in stage2],[objects to process in stage3],...]`
 
 5. generate action plan according to the orderlist in step #4.
 
@@ -52,3 +52,8 @@
       `newdict`: the new object inventory dict
 
       `diffpath`: the key path of the difference, such as `node.node1.engines.netboot_engine.engine_info`
+ 
+  5. return value of interface functions:
+       string of actions
+
+##  example:
