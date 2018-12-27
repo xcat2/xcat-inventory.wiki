@@ -23,7 +23,7 @@
 
    (2) invoke the action file(*.a) with xcatttest
 
-   (3) the result of each command will be checked and logger with xcattest  
+   (3) the result of each command will be checked and logger with xcattest(* or implement the new execution engine)  
 
 6. rollback the backup inventory file if any fatal error in step #5
 
