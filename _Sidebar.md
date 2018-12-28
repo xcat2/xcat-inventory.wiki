@@ -1,0 +1,1 @@
+- [**Home**](/xcat2/xcat-inventory/wiki/xcat-inventory-Wiki)
