@@ -1,5 +1,4 @@
-Manage xCAT Cluster Inventory under Source Control
-==================================================
+How to manage xCAT Cluster Inventory under Source Control with "xcat-inventory"?=================================================================================
 
 Overview
 --------
