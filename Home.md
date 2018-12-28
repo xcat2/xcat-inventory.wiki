@@ -1,1 +1,1 @@
-Welcome to the xcat-inventory wiki!
+[Designs](https://github.com/xcat2/xcat-inventory/wiki/Designs)
