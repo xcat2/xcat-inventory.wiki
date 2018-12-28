@@ -1,8 +1,10 @@
-# Basic Inventory Manipulation
+Basic Inventory Manipulation
+============================
 
 `xcat-inventory` provides an object oriented view of xCAT cluster configuration in YAML/JSON format, and a set of CLIs to manipulate it. The basic cluster inventory manipulation commands include:
 
-## Export
+Export
+------
 
 Export the cluster inventory in xCAT Database to YAML/JSON formatted objects: 
 
@@ -64,7 +66,8 @@ The cluster inventory data has been dumped to /tmp/mm/cluster.json
 # xcat-inventory export -t osimage -o rhels7.4-ppc64le-install-service  -d /tmp/mm/osimage/
 ```
  
-## Import
+Import
+------
 
 Import the YAML/JSON formatted inventory object files into xCAT Database
 
@@ -109,7 +112,8 @@ xcat-inventory exposes several builtin variables, the values of the variables ar
 # xcat-inventory envlist
 ```
 
-## diff
+diff
+----
 
 `xcat-inventory diff` provides **object based diff** view of the inventory objects from either inventory files or xCAT Database.
 
