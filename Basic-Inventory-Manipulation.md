@@ -1,22 +1,10 @@
-Basic Inventory Manipulation
------------------------------
+# Basic Inventory Manipulation
 
-## Command synopsis
+`xcat-inventory` provides an object oriented view of xCAT cluster configuration in YAML/JSON format, and a set of CLIs to manipulate it. The basic cluster inventory manipulation commands include:
 
-### Help
+## Export
 
-Show usage info:
-
-```
-# xcat-inventory help
-# xcat-inventory export -h
-# xcat-inventory import -h
-# xcat-inventory diff -h
-```
-
-### Export
-
-Export the inventory data from xcat database: 
+Export the cluster inventory in xCAT Database to YAML/JSON formatted objects: 
 
 * dump cluster inventory data to screen
 ```
@@ -47,16 +35,38 @@ Export the inventory data from xcat database:
 # xcat-inventory export -d /tmp/mm/
 The osimage objects has been exported to directory /tmp/mm/osimage
 The cluster inventory data has been dumped to /tmp/mm/cluster.json
+#[root@xcatmn tmp]# tree /tmp/mm/
+/tmp/mm/
+├── cluster.yaml
+└── osimage
+    ├── xcat.redhat-alt.full.install
+    │   ├── definition.yaml
+    │   └── install
+    │       └── xcat_clusters
+    │           └── osimage
+    │               └── rhels
+    │                   ├── common
+    │                   │   └── otherpkglist
+    │                   │       └── cuda.otherpkglist
+    │                   └── xcat
+    │                       └── common
+    │                           └── rhels.pkglist
+...
 ```
-   all objects except "osimage" are dumped to a file "cluster.json" or "cluster.yaml", "osimage" objects are exported to osimage directories under a subdirectory "osimage". 
+> the cluster configuration and non-osimage objects are exported to cluster.yaml file under target directory.
 
-   Each osimage direcotry contains a "definition.yaml" or "definition.json", and the customized osimage files(files which are not under directory `/opt/xcat/share/xcat/`), such as `pkglist`,`otherpkglist`,`synclists`,`partitionfile`,`template` and `exlists` 
+> all objects except "osimage" are dumped to a file "cluster.json" or "cluster.yaml", "osimage" objects are exported to osimage directories under a subdirectory "osimage". 
+
+> each osimage direcotry contains a "definition.yaml" or "definition.json", and the customized osimage files(files which are not under directory `/opt/xcat/share/xcat/`), such as `pkglist`,`otherpkglist`,`synclists`,`partitionfile`,`template` and `exlists` 
+
 * export an osimage objec to a directory
 ```
 # xcat-inventory export -t osimage -o rhels7.4-ppc64le-install-service  -d /tmp/mm/osimage/
 ```
  
- ### Import
+## Import
+
+Import the YAML/JSON formatted inventory object files into xCAT Database
 
 * Import cluster inventory file to xcat database
  
@@ -87,7 +97,7 @@ The cluster inventory data has been dumped to /tmp/mm/cluster.json
 ```
 # xcat-inventory import -e GITREPO=/tmp/ -e SWDIR=/tmp -f /tmp/osimage/osimage.withvar.yaml
 ```
-* Import inventory file with variables, the variable values are specified in the specified variabe file. The content of variabe file is a dict in yaml format, the dict key is variable name, the dict value is the variable value.
+* Import inventory file with **variables**, the variable values are specified in the specified variabe file. The content of variabe file is a dict in yaml format, the dict key is variable name, the dict value is the variable value.
 ```
 # xcat-inventory import -f /tmp/osimage/osimage.withvar.yaml --env-file /tmp/env
 ```
@@ -99,13 +109,15 @@ xcat-inventory exposes several builtin variables, the values of the variables ar
 # xcat-inventory envlist
 ```
 
- ### diff
+## diff
 
-* Diff the given 2 inventory files, if with `--filename` option, will show this filename 
+`xcat-inventory diff` provides **object based diff** view of the inventory objects from either inventory files or xCAT Database.
+
+* Diff the given 2 inventory files. If `--filename <file name to display>` option is specified, the file name in the `diff` header will be "<file name to display>"
 ```
 # xcat-inventory diff --files /tmp/cluster.json /root/cluster.json [--filename cluster.json]
 ```
-* Diff the given inventory file with xCAT DB, only compare the objects in given inventory file
+* Diff the inventory objects in inventory file specified with option `--source` against xCAT Database
 ```
 # xcat-inventory diff --source /tmp/cluster.json
 ```
