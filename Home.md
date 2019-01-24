@@ -16,4 +16,4 @@ Welcome to the xcat-inventory wiki!
 
 ## mini-designs of xcat-inventory major features
 
-* [the design of "xcat-inventory apply"](https://github.com/xcat2/xcat-inventory/wiki/xcat-inventory-apply-design)
+* [the design of "xcat-inventory apply"](https://github.com/xcat2/xcat-inventory/wiki/xcat-inventory-apply-design%5Bfor-cluster-admin%5D)
