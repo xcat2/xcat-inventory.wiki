@@ -4,4 +4,4 @@
   - [**how to define and create your first xCAT cluster easily?**](/xcat2/xcat-inventory/wiki/how-to-define-and-create-your-first-xCAT-cluster-easily%3F)
   - [**How to source control xCAT Cluster configuration with "xcat-inventory"?**](/xcat2/xcat-inventory/wiki/How-to-source-control-xCAT-Cluster-configuration-with-%22xcat-inventory%22%3F) 
 - Designs
-  - [**the workflow of xcat-inventory apply**](/xcat2/xcat-inventory/wiki/xcat-inventory-apply-design)
+  - [**the workflow of xcat-inventory apply(for cluster admin)**](/xcat2/xcat-inventory/wiki/xcat-inventory-apply-design%5Bfor-cluster-admin%5D)
